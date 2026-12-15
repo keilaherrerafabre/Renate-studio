@@ -29,14 +29,18 @@ window.TURNOS = {
 
   // ----------------------------------------------------------
   // 2) HORAS DE INICIO QUE PUEDE ELEGIR LA CLIENTA
-  //    Horarios flexibles: la clienta puede empezar a
-  //    cualquiera de estas horas. Cada servicio dura unas
+  //    Horarios flexibles cada 30 minutos, desde las
+  //    8:00 a. m. hasta las 6:00 p. m., que es la última
+  //    hora a la que se coge turno. Cada servicio dura unas
   //    4 horas + 30 minutos de descanso, y el sitio esconde
   //    automáticamente las horas que se crucen con un turno
   //    ya ocupado, para que no se solapen las citas.
   //    Escríbelas en formato 24 horas. Ejemplo: "08:00".
   // ----------------------------------------------------------
-  horasDeInicio: ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"],
+  horasDeInicio: ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30",
+                  "11:00", "11:30", "12:00", "12:30", "13:00", "13:30",
+                  "14:00", "14:30", "15:00", "15:30", "16:00", "16:30",
+                  "17:00", "17:30", "18:00"],
 
   // ----------------------------------------------------------
   // 3) CUÁNTOS DÍAS HACIA ADELANTE SE MUESTRAN EN EL SITIO

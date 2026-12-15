@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renate Studio — Tus uñas, tu reflejo</title>
+<meta name="description" content="Renate Studio: acrílico, builder gel, base rubber y esmaltado semipermanente. Reserva tu cita por WhatsApp.">
+<style>
+  :root{
+    --vino:#6b0f23;
+    --vino-oscuro:#4a0a18;
+    --dorado:#c9a24b;
+    --dorado-claro:#e9c978;
+    --crema:#fdf6ec;
+    --texto:#3a2328;
+    --suave:#8a6d72;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:var(--crema);
+    color:var(--texto);
+    line-height:1.55;
+  }
+  .hero{
+    background:radial-gradient(circle at 85% 15%, #8a1832 0, var(--vino) 55%, var(--vino-oscuro) 100%);
+    color:#fff;
+    text-align:center;
+    padding:38px 20px 34px;
+  }
+  .hero img.logo{width:190px;max-width:60vw;height:auto;display:block;margin:0 auto 6px}
+  .eslogan{
+    font-style:italic;
+    color:var(--dorado-claro);
+    font-size:1.35rem;
+    letter-spacing:.5px;
+  }
+  .hero .horario{margin-top:14px;font-size:.98rem;color:#f3dfe2}
+  .hero .horario b{color:#fff}
+  .btn-reservar{
+    display:inline-block;margin-top:20px;
+    background:linear-gradient(180deg,var(--dorado-claro),var(--dorado));
+    color:var(--vino-oscuro);
+    font-weight:bold;text-decoration:none;
+    padding:14px 34px;border-radius:999px;
+    font-size:1.05rem;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  main{max-width:680px;margin:0 auto;padding:8px 18px 40px}
+  section{margin-top:38px}
+  h2{
+    color:var(--vino);
+    font-size:1.55rem;
+    text-align:center;
+    margin-bottom:6px;
+  }
+  .adorno{text-align:center;color:var(--dorado);letter-spacing:8px;margin-bottom:18px;font-size:.8rem}
+  .fotos{display:flex;gap:14px;justify-content:center}
+  .fotos img{
+    width:31%;max-width:200px;aspect-ratio:1;object-fit:cover;
+    border-radius:50%;
+    border:3px solid var(--dorado);
+    box-shadow:0 4px 12px rgba(107,15,35,.25);
+  }
+  .grupo{
+    background:#fff;border:1px solid #efdcc4;border-radius:16px;
+    padding:18px 20px 10px;margin-bottom:16px;
+    box-shadow:0 2px 8px rgba(107,15,35,.06);
+  }
+  .grupo h3{color:var(--vino);font-size:1.2rem;margin-bottom:8px}
+  .fila{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:8px 0;border-top:1px dotted #e5cf9f;
+  }
+  .fila:first-of-type{border-top:none}
+  .precio{color:var(--vino);font-weight:bold;white-space:nowrap}
+  .nota{
+    background:#fbeef0;border-left:4px solid var(--vino);
+    border-radius:8px;padding:14px 16px;font-style:italic;
+    color:var(--vino-oscuro);
+  }
+  form.reserva{
+    background:#fff;border:1px solid #efdcc4;border-radius:16px;
+    padding:22px 20px;box-shadow:0 2px 8px rgba(107,15,35,.06);
+  }
+  label{display:block;font-weight:bold;color:var(--vino);margin:18px 0 8px}
+  label:first-child{margin-top:0}
+  select,input[type=text],textarea{
+    width:100%;padding:13px 14px;font-size:1rem;
+    border:1.5px solid #dcc39a;border-radius:10px;
+    background:#fffdf8;color:var(--texto);
+    font-family:inherit;
+  }
+  textarea{min-height:84px;resize:vertical}
+  .dias,.horas{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{
+    border:1.5px solid var(--dorado);background:#fffdf8;color:var(--vino);
+    border-radius:999px;padding:9px 15px;font-size:.96rem;
+    font-family:inherit;cursor:pointer;
+  }
+  .chip.activo{background:var(--vino);color:#fff;border-color:var(--vino);font-weight:bold}
+  .sin-turnos{color:var(--suave);font-style:italic}
+  .resumen{
+    margin-top:20px;background:var(--crema);border:1px dashed var(--dorado);
+    border-radius:10px;padding:14px 16px;display:none;
+  }
+  .resumen b{color:var(--vino)}
+  .btn-whatsapp{
+    display:block;width:100%;margin-top:20px;
+    background:#1faa55;color:#fff;border:none;cursor:pointer;
+    padding:16px;border-radius:999px;
+    font-size:1.1rem;font-weight:bold;font-family:inherit;
+    box-shadow:0 4px 14px rgba(31,170,85,.35);
+  }
+  .aviso{margin-top:14px;font-size:.94rem;color:var(--suave);text-align:center}
+  .error{margin-top:14px;color:#b00020;font-weight:bold;display:none;text-align:center}
+  .contacto{text-align:center}
+  .contacto p{margin:6px 0}
+  .contacto a{color:var(--vino);font-weight:bold;text-decoration:none}
+  footer{
+    background:var(--vino-oscuro);color:#f3dfe2;text-align:center;
+    padding:28px 20px 34px;margin-top:44px;
+  }
+  footer img{width:110px;height:auto;display:block;margin:0 auto 8px}
+  footer .eslogan{font-size:1.05rem}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="logo" src="logo.png" alt="Logo de Renate Studio">
+  <p class="eslogan">Tus uñas, tu reflejo</p>
+  <p class="horario">Horario: <b>8:00 a. m. a 6:00 p. m.</b></p>
+  <a class="btn-reservar" href="#reservar">Reservar mi cita</a>
+</header>
+
+<main>
+
+  <section>
+    <h2>Nuestros trabajos</h2>
+    <div class="adorno">✦ ✦ ✦</div>
+    <div class="fotos">
+      <img src="trabajo1.jpg" alt="Diseño de uñas acrílicas con puntos">
+      <img src="trabajo2.jpg" alt="Diseño de uñas con decoración">
+      <img src="trabajo3.jpg" alt="Uñas francesas naturales">
+    </div>
+  </section>
+
+  <section>
+    <h2>Servicios y precios</h2>
+    <div class="adorno">✦ ✦ ✦</div>
+    <div id="servicios"></div>
+    <p class="nota">Siempre preguntar el precio del diseño que te quieras hacer, ya que según su complejidad el precio puede variar.</p>
+  </section>
+
+  <section id="reservar">
+    <h2>Reserva tu cita</h2>
+    <div class="adorno">✦ ✦ ✦</div>
+    <form class="reserva" id="formReserva">
+      <label for="servicio">1. Elige tu servicio</label>
+      <select id="servicio" required></select>
+
+      <label>2. Elige el día</label>
+      <div class="dias" id="dias"></div>
+
+      <label>3. Elige la hora</label>
+      <div class="horas" id="horas"><span class="sin-turnos">Primero elige un día.</span></div>
+
+      <label for="nombre">4. Tu nombre</label>
+      <input type="text" id="nombre" placeholder="Escribe tu nombre" autocomplete="name">
+
+      <label for="diseno">5. ¿Qué diseño quieres?</label>
+      <textarea id="diseno" placeholder="Cuéntanos el diseño que quieres: colores, forma, largo..."></textarea>
+
+      <div class="resumen" id="resumen"></div>
+      <p class="error" id="error"></p>
+
+      <button type="submit" class="btn-whatsapp">Reservar por WhatsApp</button>
+      <p class="aviso">Al tocar el botón se abrirá tu WhatsApp con la solicitud ya escrita.
+      Envía justo después, en ese mismo chat, la foto del diseño que quieres.
+      Tu cita queda confirmada cuando Renate Studio te responda por WhatsApp.</p>
+    </form>
+  </section>
+
+  <section class="contacto">
+    <h2>Contacto</h2>
+    <div class="adorno">✦ ✦ ✦</div>
+    <p>📞 <a href="tel:+5359777881">+53 5977 7881</a></p>
+    <p>🕗 Horario: 8:00 a. m. a 6:00 p. m.</p>
+    <p>📍 Calle 90, edificio triplanta, apto. 7, en la calle de la escalerita
+    que sube a la Monumental, reparto Bahía, comunidad Guamá.</p>
+  </section>
+
+</main>
+
+<footer>
+  <img src="logo.png" alt="Logo de Renate Studio">
+  <p class="eslogan">Tus uñas, tu reflejo</p>
+</footer>
+
+<script src="turnos.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  var WHATSAPP = "5359777881";
+
+  var SERVICIOS = [
+    { grupo:"Acrílico", items:[
+      ["Acrílico S",1100],["Relleno acrílico S",900],
+      ["Acrílico M",1300],["Relleno acrílico M",1100],
+      ["Acrílico L",1500],["Relleno acrílico L",1300],
+      ["Acrílico XL",1900],["Relleno acrílico XL",1600]
+    ]},
+    { grupo:"Builder Gel", items:[
+      ["Builder Gel S",800],["Builder Gel S con tips",900],
+      ["Builder Gel M",900],["Builder Gel M con tips",1000],
+      ["Builder Gel L",1000],["Builder Gel L con tips",1100]
+    ]},
+    { grupo:"Base rubber", items:[
+      ["Base rubber S y M",800],["Base rubber L",900],
+      ["Base rubber en los pies",700]
+    ]},
+    { grupo:"Esmaltado semipermanente", items:[
+      ["Esmaltado semipermanente en manos",300],
+      ["Esmaltado semipermanente en pies",400]
+    ]}
+  ];
+
+  var contServicios = document.getElementById("servicios");
+  var selServicio = document.getElementById("servicio");
+  var opcionVacia = document.createElement("option");
+  opcionVacia.value = "";
+  opcionVacia.textContent = "— Elige un servicio —";
+  selServicio.appendChild(opcionVacia);
+
+  SERVICIOS.forEach(function(g){
+    var caja = document.createElement("div");
+    caja.className = "grupo";
+    var titulo = document.createElement("h3");
+    titulo.textContent = g.grupo;
+    caja.appendChild(titulo);
+
+    var grupoOpciones = document.createElement("optgroup");
+    grupoOpciones.label = g.grupo;
+
+    g.items.forEach(function(item){
+      var fila = document.createElement("div");
+      fila.className = "fila";
+      var nombre = document.createElement("span");
+      nombre.textContent = item[0];
+      var precio = document.createElement("span");
+      precio.className = "precio";
+      precio.textContent = item[1] + " CUP";
+      fila.appendChild(nombre);
+      fila.appendChild(precio);
+      caja.appendChild(fila);
+
+      var op = document.createElement("option");
+      op.value = item[0] + "|" + item[1];
+      op.textContent = item[0] + " — " + item[1] + " CUP";
+      grupoOpciones.appendChild(op);
+    });
+
+    contServicios.appendChild(caja);
+    selServicio.appendChild(grupoOpciones);
+  });
+
+  var cfg = window.TURNOS || {};
+  var diasLaborales = (cfg.diasLaborales || ["lunes","martes","miércoles","jueves","viernes","sábado"])
+    .map(function(d){ return sinAcentos(String(d).toLowerCase().trim()); });
+  var horasDeInicio = cfg.horasDeInicio || ["08:00","12:30"];
+  var diasAMostrar = cfg.diasAMostrar || 14;
+  var diasCerrados = cfg.diasCerrados || [];
+  var turnosOcupados = cfg.turnosOcupados || [];
+
+  var NOMBRES_DIA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var NOMBRES_MES = ["enero","febrero","marzo","abril","mayo","junio","julio",
+                     "agosto","septiembre","octubre","noviembre","diciembre"];
+
+  function sinAcentos(t){
+    return t.replace(/á/g,"a").replace(/é/g,"e").replace(/í/g,"i")
+            .replace(/ó/g,"o").replace(/ú/g,"u");
+  }
+  function dos(n){ return (n < 10 ? "0" : "") + n; }
+  function fechaISO(d){
+    return d.getFullYear() + "-" + dos(d.getMonth()+1) + "-" + dos(d.getDate());
+  }
+  function hora12(hhmm){
+    var p = hhmm.split(":");
+    var h = parseInt(p[0],10), m = p[1];
+    var sufijo = h >= 12 ? "p. m." : "a. m.";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + m + " " + sufijo;
+  }
+  function fechaBonita(d){
+    return NOMBRES_DIA[d.getDay()] + " " + d.getDate() + " de " +
+           NOMBRES_MES[d.getMonth()] + " de " + d.getFullYear();
+  }
+
+  var ahora = new Date();
+  var diasLibres = [];
+  for (var i = 0; i < diasAMostrar; i++){
+    var d = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + i);
+    if (diasLaborales.indexOf(sinAcentos(NOMBRES_DIA[d.getDay()])) === -1) continue;
+    var iso = fechaISO(d);
+    if (diasCerrados.indexOf(iso) !== -1) continue;
+
+    var horasLibres = horasDeInicio.filter(function(h){
+      if (turnosOcupados.indexOf(iso + " " + h) !== -1) return false;
+      var p = h.split(":");
+      var inicio = new Date(d.getFullYear(), d.getMonth(), d.getDate(),
+                            parseInt(p[0],10), parseInt(p[1],10));
+      return inicio > ahora;
+    });
+
+    if (horasLibres.length > 0){
+      diasLibres.push({ fecha:d, iso:iso, horas:horasLibres });
+    }
+  }
+
+  var contDias = document.getElementById("dias");
+  var contHoras = document.getElementById("horas");
+  var diaElegido = null, horaElegida = null;
+
+  if (diasLibres.length === 0){
+    contDias.innerHTML = '<span class="sin-turnos">Por el momento no hay turnos ' +
+      'libres publicados. Escríbenos por WhatsApp al +53 5977 7881 y te avisamos.</span>';
+    contHoras.innerHTML = '<span class="sin-turnos">Sin horarios disponibles.</span>';
+  } else {
+    diasLibres.forEach(function(dia){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = NOMBRES_DIA[dia.fecha.getDay()] + " " + dia.fecha.getDate() +
+                        " de " + NOMBRES_MES[dia.fecha.getMonth()];
+      btn.addEventListener("click", function(){
+        diaElegido = dia;
+        horaElegida = null;
+        marcarActivo(contDias, btn);
+        mostrarHoras(dia);
+        actualizarResumen();
+      });
+      contDias.appendChild(btn);
+    });
+  }
+
+  function marcarActivo(contenedor, btn){
+    var chips = contenedor.querySelectorAll(".chip");
+    for (var j = 0; j < chips.length; j++) chips[j].classList.remove("activo");
+    btn.classList.add("activo");
+  }
+
+  function mostrarHoras(dia){
+    contHoras.innerHTML = "";
+    dia.horas.forEach(function(h){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip";
+      btn.textContent = hora12(h);
+      btn.addEventListener("click", function(){
+        horaElegida = h;
+        marcarActivo(contHoras, btn);
+        actualizarResumen();
+      });
+      contHoras.appendChild(btn);
+    });
+  }
+
+  var resumen = document.getElementById("resumen");
+  var error = document.getElementById("error");
+
+  function datos(){
+    var partes = selServicio.value ? selServicio.value.split("|") : null;
+    return {
+      servicio: partes ? partes[0] : "",
+      precio: partes ? partes[1] : "",
+      nombre: document.getElementById("nombre").value.trim(),
+      diseno: document.getElementById("diseno").value.trim()
+    };
+  }
+
+  function actualizarResumen(){
+    var d = datos();
+    if (d.servicio && diaElegido && horaElegida){
+      resumen.style.display = "block";
+      resumen.innerHTML = "";
+      var texto = document.createElement("span");
+      texto.textContent = "Tu solicitud: " + d.servicio + " (" + d.precio + " CUP), " +
+        fechaBonita(diaElegido.fecha) + " a las " + hora12(horaElegida) + ".";
+      var negrita = document.createElement("b");
+      negrita.textContent = "Resumen. ";
+      resumen.appendChild(negrita);
+      resumen.appendChild(texto);
+    } else {
+      resumen.style.display = "none";
+    }
+  }
+
+  selServicio.addEventListener("change", actualizarResumen);
+
+  document.getElementById("formReserva").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var d = datos();
+    var falta = [];
+    if (!d.servicio) falta.push("el servicio");
+    if (!diaElegido) falta.push("el día");
+    if (!horaElegida) falta.push("la hora");
+    if (!d.nombre) falta.push("tu nombre");
+    if (!d.diseno) falta.push("qué diseño quieres");
+
+    if (falta.length > 0){
+      error.textContent = "Te falta completar: " + falta.join(", ") + ".";
+      error.style.display = "block";
+      return;
+    }
+    error.style.display = "none";
+
+    var mensaje =
+      "Hola Renate Studio 💅 Quiero reservar una cita.\n" +
+      "Nombre: " + d.nombre + "\n" +
+      "Servicio: " + d.servicio + " (" + d.precio + " CUP)\n" +
+      "Día: " + fechaBonita(diaElegido.fecha) + "\n" +
+      "Hora: " + hora12(horaElegida) + "\n" +
+      "Diseño que quiero: " + d.diseno + "\n" +
+      "Ahora te envío la foto del diseño en este chat. 📸\n" +
+      "Quedo atenta a tu confirmación. ¡Gracias!";
+
+    var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+  });
+})();
+</script>
+</body>
+</html>

@@ -307,11 +307,23 @@
     if (diasCerrados.indexOf(iso) !== -1) continue;
 
     var horasLibres = horasDeInicio.filter(function(h){
-      if (turnosOcupados.indexOf(iso + " " + h) !== -1) return false;
       var p = h.split(":");
       var inicio = new Date(d.getFullYear(), d.getMonth(), d.getDate(),
                             parseInt(p[0],10), parseInt(p[1],10));
-      return inicio > ahora;
+      if (inicio <= ahora) return false;
+      // Cada cita bloquea 4 horas de servicio + 30 minutos de descanso.
+      // Se oculta cualquier hora de inicio que se cruce con un turno ocupado.
+      var BLOQUE_MIN = 270;
+      var inicioMin = parseInt(p[0],10) * 60 + parseInt(p[1],10);
+      for (var k = 0; k < turnosOcupados.length; k++){
+        var ocupado = String(turnosOcupados[k]).trim().split(/\s+/);
+        if (ocupado[0] !== iso || !ocupado[1]) continue;
+        var po = ocupado[1].split(":");
+        var ocupadoMin = parseInt(po[0],10) * 60 + parseInt(po[1],10);
+        if (inicioMin < ocupadoMin + BLOQUE_MIN &&
+            ocupadoMin < inicioMin + BLOQUE_MIN) return false;
+      }
+      return true;
     });
 
     if (horasLibres.length > 0){

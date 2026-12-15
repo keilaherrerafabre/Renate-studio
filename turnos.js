@@ -28,13 +28,15 @@ window.TURNOS = {
   diasLaborales: ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"],
 
   // ----------------------------------------------------------
-  // 2) HORAS DE INICIO DE CADA TURNO
-  //    Cada servicio dura unas 4 horas + 30 minutos de
-  //    descanso, por eso los turnos empiezan a las 8:00 a. m.
-  //    y a las 12:30 p. m.
-  //    Escríbelas en formato 24 horas: "08:00" y "12:30".
+  // 2) HORAS DE INICIO QUE PUEDE ELEGIR LA CLIENTA
+  //    Horarios flexibles: la clienta puede empezar a
+  //    cualquiera de estas horas. Cada servicio dura unas
+  //    4 horas + 30 minutos de descanso, y el sitio esconde
+  //    automáticamente las horas que se crucen con un turno
+  //    ya ocupado, para que no se solapen las citas.
+  //    Escríbelas en formato 24 horas. Ejemplo: "08:00".
   // ----------------------------------------------------------
-  horasDeInicio: ["08:00", "12:30"],
+  horasDeInicio: ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"],
 
   // ----------------------------------------------------------
   // 3) CUÁNTOS DÍAS HACIA ADELANTE SE MUESTRAN EN EL SITIO

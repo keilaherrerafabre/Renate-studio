@@ -73,6 +73,6 @@ window.TURNOS = {
   //    Consejo: de vez en cuando borra las fechas que ya pasaron
   //    para que la lista no se haga muy larga.
   // ----------------------------------------------------------
-  turnosOcupados: []"2026-12-22 10:00" 
+  turnosOcupados: ["2026-12-22 10:00"]
 
 };
